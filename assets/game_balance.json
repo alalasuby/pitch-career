@@ -1,0 +1,495 @@
+{
+  "club": "港南FC",
+  "defaultName": "朝倉 蓮",
+  "age": 17,
+  "initialFatigue": 15,
+  "abilityScale": 10,
+  "clubDefenseDisplayOffset": 62,
+  "marketCurrencies": {"JPY": {"label": "円", "perEuro": 160}, "EUR": {"label": "ユーロ", "symbol": "€", "perEuro": 1}, "USD": {"label": "米ドル", "symbol": "$", "perEuro": 1.1}, "GBP": {"label": "英ポンド", "symbol": "£", "perEuro": 0.85}},
+  "hotStreak": {"ratingMin": 8.5, "eventChance": 0.30, "jackpotFrom": 61, "guaranteedMatches": 2, "continueChance": 0.60, "extraChances": 2},
+  "traits": {
+    "innate": {
+      "early": {"label": "早熟", "hint": "20歳までの成長が速い。", "weight": 30, "starter": true, "youngThrough": 20, "growth": 1.30},
+      "late": {"label": "晩成", "hint": "23歳からの成長が速い。", "weight": 30, "starter": true, "matureFrom": 23, "growth": 1.45},
+      "juniorGenius": {"label": "ジュニアの天才", "hint": "初期能力すべて＋50。ジュニア期の成長ポイントが1.4倍。", "weight": 0, "starter": true, "initialAbilityBonus": 50, "youngThrough": 16, "growth": 1.40},
+      "balanced": {"label": "凡人", "hint": "特性による補正なし。", "weight": 0, "starter": true},
+      "glass": {"label": "ガラスの少年", "hint": "初期能力すべて＋70。21歳まで成長1.5倍。生涯、練習と試合の軽傷・中傷率が2.5倍。", "weight": 20, "unlockable": true, "initialAbilityBonus": 70, "youngThrough": 21, "growth": 1.50, "injury": 2.50},
+      "iron": {"label": "鉄人", "hint": "軽傷や中傷を負いにくい。", "weight": 20, "unlockable": true, "injury": 0.28},
+      "diligent": {"label": "努力家", "hint": "全年齢で成長ポイントが15%増える。", "weight": 20, "unlockable": true, "matureFrom": 0, "growth": 1.15},
+      "tireless": {"label": "疲れ知らず", "hint": "試合に出たときの疲労の増加を40%抑える。", "weight": 20, "unlockable": true, "matchFatigue": 0.6},
+      "veteran": {"label": "老兵", "hint": "通常練習とオフシーズンで、加齢による能力の減少が35歳から始まる。", "weight": 20, "unlockable": true, "declineFrom": 35}
+    },
+    "skills": {
+      "passer": {"label": "パサー", "rarity": "common", "hint": "パス成功率が少し上がる。", "ability": "pass", "bonus": 3},
+      "scorer": {"label": "スコアラー", "rarity": "common", "hint": "自分のシュート成功率が少し上がる。", "ability": "shoot", "bonus": 3},
+      "dribbler": {"label": "ドリブラー", "rarity": "common", "hint": "ドリブル突破率が少し上がる。", "ability": "dribble", "bonus": 3},
+      "stopper": {"label": "守備職人", "rarity": "common", "hint": "相手の攻撃をときどき止める。", "stopChance": 0.025},
+      "aerial": {"label": "空中戦が得意", "rarity": "common", "hint": "クロスに合わせたシュートが少し得意。", "ability": "shoot", "scene": "wing", "bonus": 4},
+      "stretch": {"label": "ストレッチマニア", "rarity": "common", "hint": "疲労によるケガ率の上乗せを12%軽減。", "fatigueRisk": 0.88},
+      "flexible": {"label": "柔軟な体", "rarity": "common", "hint": "試合中の軽傷・中傷の確率を10%軽減。", "matchRisk": 0.90},
+      "closingDown": {"label": "寄せが速い", "rarity": "common", "hint": "本人の守備判定の基礎値に＋0.3。", "defenseBonus": 3},
+      "finalPass": {"label": "ラストパス", "rarity": "common", "hint": "自分のパスが通った後、味方のシュート判定に＋0.3。", "ability": "pass", "followUp": true, "bonus": 3},
+      "finishDribble": {"label": "突破の仕上げ", "rarity": "common", "hint": "ドリブルで抜いた直後、自分のシュート判定に＋0.4。", "ability": "shoot", "followUp": true, "bonus": 4},
+      "cooldown": {"label": "クールダウン", "rarity": "common", "hint": "試合出場による疲労の増加を10%抑える。", "matchFatigue": 0.9},
+      "minorCare": {"label": "ケアの習慣", "rarity": "common", "hint": "試合中の打撲・足首の捻挫からの復帰が1日早まる（最短1日）。", "lightInjuryRelief": 1},
+      "sportsmanship": {"label": "紳士的", "rarity": "common", "hint": "自分のイエロー確率を20%抑える。", "yellowRisk": 0.8},
+      "gamesmanship": {"label": "マリーシア", "rarity": "common", "hint": "出場中、対面選手1人のイエロー確率が20%上がり、自分も10%上がる。", "yellowRisk": 1.1, "opponentYellowRisk": 1.2},
+      "lateLink": {"label": "終盤のつなぎ", "rarity": "common", "hint": "70分以降、最初のパス判定に＋0.4。", "ability": "pass", "fromMinute": 70, "bonus": 4},
+      "lightRecovery": {"label": "軽めの調整", "rarity": "common", "hint": "軽めの練習の日に疲労がさらに0.2減る。", "lightRecoveryBonus": 0.2},
+      "blockStance": {"label": "ブロックの構え", "rarity": "common", "hint": "シュートブロックの判定に＋0.5。", "defenseBonus": 5, "defenseAction": "block"},
+      "firstTouch": {"label": "ワンタッチフィニッシャー", "rarity": "uncommon", "hint": "味方のパスに合わせるシュートが得意。", "ability": "shoot", "scene": "run", "bonus": 7},
+      "through": {"label": "スルーパスの名手", "rarity": "uncommon", "hint": "裏へ抜ける味方へのパスが通ると、味方が決めやすい。", "ability": "pass", "scene": "run", "followUp": true, "bonus": 8},
+      "inside": {"label": "切り込み役", "rarity": "uncommon", "hint": "サイドでのドリブル突破が得意。", "ability": "dribble", "scene": "wing", "bonus": 7},
+      "cross": {"label": "クロス職人", "rarity": "uncommon", "hint": "サイドから味方に合わせるパスが得意。", "ability": "pass", "scene": "wing", "bonus": 7},
+      "press": {"label": "プレス巧者", "rarity": "uncommon", "hint": "前半に相手の攻撃をプレスで止めやすい。", "stopChance": 0.065},
+      "closer": {"label": "逃げ切り役", "rarity": "uncommon", "hint": "70分以降にリードしているとき、相手の攻撃を止めやすい。", "stopChance": 0.20, "fromMinute": 70},
+      "schedule": {"label": "連戦慣れ", "rarity": "uncommon", "hint": "中3日以内の試合で疲労による判定低下が軽くなる。", "fatigueRelief": 0.55},
+      "practice": {"label": "練習好き", "rarity": "uncommon", "hint": "通常練習でときどき重点能力が追加で1伸びる。練習の虫と同時装備不可。", "exclusiveGroup": "training", "trainingChance": 0.30, "trainingGain": 1},
+      "cutback": {"label": "折り返しの名手", "rarity": "uncommon", "hint": "サイドからのパスが通った後、味方のシュート判定に＋0.7。", "ability": "pass", "followUp": true, "scene": "wing", "bonus": 7},
+      "composure": {"label": "警告後の冷静さ", "rarity": "uncommon", "hint": "警告を受けた後、同じ試合で2枚目を受ける確率が半分になる。", "secondYellowRisk": 0.5},
+      "bounceBack": {"label": "切り替えが早い", "rarity": "uncommon", "hint": "不調が始まったとき、期間が1出場短縮される（最低1出場）。", "slumpRelief": 1},
+      "superSub": {"label": "スーパーサブ", "rarity": "rare", "hint": "途中出場後、最初の攻撃の判定に＋1.4。", "bonus": 14},
+      "giant": {"label": "ジャイアントキラー", "rarity": "rare", "hint": "格上との試合で24%の確率で攻撃機会が増える。", "chance": 0.24},
+      "setPiece": {"label": "セットプレーの名手", "rarity": "rare", "hint": "10%の確率でフリーキックの機会を得る。直接狙うか味方に合わせる。", "chance": 0.10, "bonus": 20},
+      "lineBreaker": {"label": "ラインブレーカー", "rarity": "rare", "hint": "終盤の同点時に相手の裏を取る決定機が生まれやすい。", "chance": 0.55, "bonus": 14},
+      "lastStand": {"label": "最後の砦", "rarity": "rare", "hint": "終盤に同点か1点リードなら、一度だけ相手の決定機を止めやすい。", "stopChance": 0.48},
+      "recovery": {"label": "復帰上手", "rarity": "rare", "hint": "重傷から復帰したあとの能力低下が35日から10日に短縮される。", "rehabDays": 10},
+      "trainingFan": {"label": "練習の虫", "rarity": "rare", "hint": "同じ通常練習を3回以上続けると、重点能力が追加で1伸びる。練習好きと同時装備不可。", "exclusiveGroup": "training", "trainingGain": 1, "streak": 3},
+      "badBoy": {"label": "悪童", "rarity": "rare", "hint": "同点か1点ビハインドでシュート・ドリブルの最初の判定に＋1.5。自分のイエロー確率は1.5倍。", "bonus": 15, "yellowRisk": 1.5},
+      "comeback": {"label": "試合はまだ終わらない", "rarity": "legend", "hint": "85分に1点負けなら決定機。同点にしたら90分に逆転の決定機。", "bonus": 44},
+      "playmaker": {"label": "ピッチが止まる一秒", "rarity": "legend", "hint": "出場した試合で25%の確率で、味方をGKとの一対一にするパスを通す。", "chance": 0.25, "bonus": 32},
+      "shadow": {"label": "ゴールを消す影", "rarity": "legend", "hint": "試合ごとの20%の抽選に当たると、相手の得点を一度防ぎ、反撃のシュートを打つ。", "chance": 0.20, "bonus": 40},
+      "campGenius": {"label": "昨日の自分を超えて", "rarity": "legend", "hint": "オフの合宿で一番伸びた回の成長をもう一度得る。衰退期は一番大きな低下を1回打ち消す。"}
+    },
+    "skillDraw": {"ordinaryWeights": {"common": 70, "uncommon": 23, "rare": 7}, "legendChance": 0.005, "seasonMatchChance": 0.001},
+    "slots": 4, "yearDays": 365, "retirementUnlockAge": 28, "retirementBonusAge": 34
+  },
+  "conditions": {
+    "hot": {"label": "絶好調", "stats": {"concentration": 6}},
+    "slump": {"label": "不調", "matches": 3, "extendMatches": 2, "chancesLost": 1, "stats": {"concentration": -6}},
+    "severeSlump": {"label": "絶不調", "matches": 3, "chancesLost": 2, "stats": {"concentration": -10, "aggression": -6}},
+    "overeating": {"label": "食べ過ぎ", "days": 21, "checkAfter": 10, "extendDays": 7, "stats": {"speed": -6, "physical": -4}},
+    "severeFood": {"label": "過食", "extraDays": 7, "stats": {"speed": -10, "physical": -6}},
+    "fragile": {"label": "ケガしがち", "days": 28, "extendDays": 7, "injuryMultiplier": 1.6},
+    "rehab": {"label": "復帰直後", "days": 35, "stats": {"speed": -6, "physical": -6}}
+  },
+  "positionHighlights": {
+    "CF": [5, 65, 25, 10], "LW": [10, 30, 25, 45], "RW": [10, 30, 25, 45],
+    "AM": [15, 20, 65, 15], "CM": [35, 15, 65, 20], "DM": [65, 10, 75, 15],
+    "LB": [50, 10, 30, 60], "RB": [50, 10, 30, 60], "CB": [80, 10, 80, 10]
+  },
+  "attackAllocation": {
+    "CF": {"pass": 10, "teammates": 20, "frontOnly": true},
+    "LW": {"pass": 14, "teammates": 13},
+    "RW": {"pass": 14, "teammates": 13},
+    "AM": {"pass": 22, "teammates": 10},
+    "CM": {"pass": 21, "teammates": 14},
+    "DM": {"pass": 17, "teammates": 17},
+    "LB": {"pass": 22, "teammates": 17},
+    "RB": {"pass": 22, "teammates": 17},
+    "CB": {"pass": 12, "teammates": 24}
+  },
+  "matchDiscipline": {
+    "yellowChance": 0.32, "directRedChance": 0.006, "goalChancePerMissingPlayer": 0.035,
+    "oppositePositions": {"CF": "CB", "LW": "RB", "RW": "LB", "AM": "DM", "CM": "CM", "DM": "AM", "LB": "RW", "RB": "LW", "CB": "CF"}
+  },
+  "matchTuning": {
+    "backgroundGoalChance": 0.235, "backgroundGoalChanceCap": 0.30,
+    "backgroundDefenseOffset": 62, "backgroundStrengthInfluence": 0.70,
+    "backgroundStrengthByLeague": {"japan": 0.55},
+    "npcRatingOffset": 0.40, "npcWinBonus": 0.40, "npcChanceBonus": 0.25
+  },
+  "matchInjury": {
+    "min": 0.012, "max": 0.12, "serious": 0.0005, "permanentFrom": 96,
+    "ordinary": [
+      {"code": "bruise", "label": "打撲", "through": 45, "days": 3, "light": true},
+      {"code": "ankle", "label": "足首の捻挫", "through": 75, "days": 7, "light": true},
+      {"code": "strain", "label": "肉離れ", "through": 94, "days": 21},
+      {"code": "knee", "label": "膝の捻挫", "through": 100, "days": 32}
+    ],
+    "severe": [
+      {"code": "meniscus", "label": "半月板損傷", "through": 60, "days": 105},
+      {"code": "acl", "label": "前十字靱帯（ACL）損傷", "through": 100, "days": 210}
+    ]
+  },
+  "careerEvents": {
+    "chance": 0.065, "cooldownDays": 10, "fatigueMin": 55, "scoutRating": 6.9, "slumpRating": 6.5,
+    "types": {
+      "hot": {"title": "好調の兆し", "hint": "今日は何をやってもうまくいった。この調子なら、次の試合でもやれそうだ。", "good": "絶好調に突入！", "neutral": "いい試合だった。次も一つずつ。"},
+      "coach": {"title": "監督からのチャンス", "hint": "監督が次の試合で起用を考えている。", "goodFrom": 80, "good": "次の出場可能な試合で先発起用。", "neutral": "いつも通りの起用。"},
+      "scout": {"title": "スカウトの視察", "hint": "{name}があなたのプレーに注目している。", "goodFrom": 75, "good": "{name}が次の試合を視察する。高評価でシーズン末のオファー率アップ。", "neutral": "今回は視察が見送られた。"},
+      "partner": {"title": "味方との名コンビ", "hint": "{name}へのアシストが続き、連携が深まっている。", "goodFrom": 65, "good": "次の出場3試合で、{name}との連携からゴールを狙いやすくなる。", "neutral": "連携はいつも通り。"},
+      "knock": {"title": "足に違和感", "hint": "疲労がたまり、練習中に足に違和感が出た。", "goodFrom": 76, "badThrough": 25, "good": "違和感が消え、疲労が10下がった。", "neutral": "軽い違和感だった。出場に影響なし。", "bad": "足の大事を取って次の試合を欠場する。"},
+      "slump": {"title": "調子の波", "hint": "思うようなプレーができない試合が続いている。", "goodFrom": 85, "badThrough": 35, "good": "練習で手応えが戻った。疲労が10下がる。", "neutral": "いつもの調子に戻った。", "bad": "不調。次の3出場で集中力−6%、攻撃チャンス−1回。"},
+      "overeating": {"title": "オフの食事会", "hint": "つい食べ過ぎてしまいそうだ。", "goodFrom": 80, "badThrough": 50, "good": "食事をうまく調整できた。疲労が5下がる。", "neutral": "食事はほどほどにできた。", "bad": "食べ過ぎ。21日間、スピード−6%、フィジカル−4%。"},
+      "care": {"title": "復帰後のケア", "hint": "復帰後のコンディションを整えるチャンスだ。", "goodFrom": 55, "good": "ケガしがちと復帰直後の能力低下が解消した。", "neutral": "もう少し様子を見る。"},
+      "nutrition": {"title": "栄養指導", "hint": "食事を見直すチャンスだ。", "goodFrom": 55, "good": "食事による能力低下が解消した。", "neutral": "食事の調整にはもう少しかかりそうだ。"},
+      "foodCheck": {"title": "食事の経過", "hint": "食べ過ぎになって10日。1〜20で過食に悪化。", "goodFrom": 21, "badThrough": 20, "good": "食べ過ぎの状態は横ばい。", "bad": "過食に悪化。スピード−10%、フィジカル−6%。残り期間に7日追加。"},
+      "foodRecovery": {"title": "食事の影響を確認", "hint": "21〜100で回復。1〜20であと7日続く。", "goodFrom": 21, "badThrough": 20, "good": "食事による能力低下が解消した。", "bad": "食事による能力低下があと7日続く。"},
+      "fragileRecovery": {"title": "復帰後のコンディション", "hint": "21〜100で回復。1〜20であと7日続く。", "goodFrom": 21, "badThrough": 20, "good": "ケガしがちが解消した。", "bad": "ケガしがちがあと7日続く。"},
+      "slumpRecovery": {"title": "調子の回復を確認", "hint": "36〜100で回復。16〜35で2出場延長。1〜15で絶不調。", "goodFrom": 36, "badThrough": 15, "good": "不調から抜け出した。", "neutral": "不調があと2出場続く。", "bad": "絶不調。次の3出場で集中力−10%、積極性−6%、攻撃チャンス−2回。"}
+    }
+  },
+  "maxAbility": 999,
+  "abilityRanks": [
+    {"min": 900, "label": "S"}, {"min": 800, "label": "A"}, {"min": 700, "label": "B"},
+    {"min": 600, "label": "C"}, {"min": 500, "label": "D"}, {"min": 400, "label": "E"}, {"min": 0, "label": "F"}
+  ],
+  "initialAbilities": {"shoot": 45, "pass": 44, "dribble": 46, "defense": 35, "speed": 48, "physical": 42, "aggression": 44, "concentration": 45, "creativity": 43},
+  "mentalMatch": {"selectionScale": 1000, "selectionMin": 0.65, "selectionMax": 1.45, "pressureMinute": 75, "pressureScale": 20, "pressureLimit": 15},
+  "defaultProfile": {"position": "CF", "nationality": "JP", "month": 1, "day": 1},
+  "positions": {
+    "CF": {"label": "センターフォワード", "modifiers": {}},
+    "LW": {"label": "左ウイング", "modifiers": {"shoot": -4, "dribble": 4, "speed": 4, "physical": -4}},
+    "RW": {"label": "右ウイング", "modifiers": {"shoot": -4, "dribble": 4, "speed": 4, "physical": -4}},
+    "AM": {"label": "攻撃的ミッドフィルダー", "modifiers": {"shoot": -2, "pass": 7, "speed": -2, "physical": -3}},
+    "CM": {"label": "セントラルミッドフィルダー", "modifiers": {"shoot": -5, "pass": 6, "dribble": -2, "defense": 5, "speed": -4}},
+    "DM": {"label": "守備的ミッドフィルダー", "modifiers": {"shoot": -8, "pass": 5, "dribble": -5, "defense": 9, "speed": -4, "physical": 3}},
+    "LB": {"label": "左サイドバック", "modifiers": {"shoot": -8, "dribble": -4, "defense": 8, "speed": 4}},
+    "RB": {"label": "右サイドバック", "modifiers": {"shoot": -8, "dribble": -4, "defense": 8, "speed": 4}},
+    "CB": {"label": "センターバック", "modifiers": {"shoot": -10, "pass": -3, "dribble": -9, "defense": 15, "speed": -3, "physical": 10}}
+  },
+  "nationalities": {
+    "JP": "日本", "KR": "韓国", "CN": "中国", "AU": "オーストラリア", "IR": "イラン", "SA": "サウジアラビア",
+    "GB-ENG": "イングランド", "GB-SCT": "スコットランド", "GB-WLS": "ウェールズ", "GB-NIR": "北アイルランド",
+    "ES": "スペイン", "FR": "フランス", "DE": "ドイツ", "IT": "イタリア", "PT": "ポルトガル", "NL": "オランダ",
+    "BE": "ベルギー", "HR": "クロアチア", "NO": "ノルウェー", "SE": "スウェーデン", "DK": "デンマーク", "TR": "トルコ",
+    "BR": "ブラジル", "AR": "アルゼンチン", "UY": "ウルグアイ", "CO": "コロンビア", "CL": "チリ",
+    "US": "アメリカ", "MX": "メキシコ", "CA": "カナダ", "MA": "モロッコ", "SN": "セネガル", "EG": "エジプト", "NG": "ナイジェリア", "GH": "ガーナ", "NZ": "ニュージーランド"
+  },
+  "youthFocus": {"age": 13, "preferredWeight": 16, "otherWeight": 3},
+  "youthInitialAbility": {"min": 370, "max": 430},
+  "youthPrizes": [
+    {"gain": 0, "weight": 2, "style": "normal"},
+    {"gain": 5, "weight": 5, "style": "normal"},
+    {"gain": 10, "weight": 12, "style": "normal"},
+    {"gain": 15, "weight": 18, "style": "normal"},
+    {"gain": 20, "weight": 22, "style": "normal"},
+    {"gain": 25, "weight": 16, "style": "normal"},
+    {"gain": 30, "weight": 11, "style": "normal"},
+    {"gain": 40, "weight": 7, "style": "normal"},
+    {"gain": 50, "weight": 3, "style": "gold"},
+    {"gain": 65, "weight": 2, "style": "gold"},
+    {"gain": 80, "weight": 1, "style": "gold"},
+    {"gain": 100, "weight": 1, "style": "rainbow"}
+  ],
+  "youthYears": [
+    {"age": 10, "prompt": "地元のチームでサッカーを始めた。"},
+    {"age": 11, "prompt": "初めての大きな大会に出場する。"},
+    {"age": 12, "prompt": "年上の選手と練習する機会が増えた。"},
+    {"age": 13, "prompt": "チームでの役割を考える時期が来た。何を武器にする？"},
+    {"age": 14, "prompt": "スタメン争いが激しくなった。"},
+    {"age": 15, "prompt": "育成アカデミーのスカウトが見に来た。"},
+    {"age": 16, "prompt": "プロ入り前、最後の大会に挑む。"}
+  ],
+  "training": {
+    "light": {"label": "軽め", "fatigue": -2.5, "prizes": [
+      {"gain": 3, "weight": 70, "style": "normal"}, {"gain": 8, "weight": 27, "style": "normal"},
+      {"gain": 15, "weight": 3, "style": "gold"}
+    ]},
+    "normal": {"label": "普通", "fatigue": -0.5, "prizes": [
+      {"gain": 3, "weight": 50, "style": "normal"}, {"gain": 8, "weight": 42, "style": "normal"},
+      {"gain": 15, "weight": 8, "style": "gold"}
+    ]},
+    "hard": {"label": "追い込む", "fatigue": 0.5, "prizes": [
+      {"gain": 3, "weight": 25, "style": "normal"}, {"gain": 8, "weight": 55, "style": "normal"},
+      {"gain": 15, "weight": 20, "style": "gold"}
+    ]}
+  },
+  "trainingChoiceCount": 4,
+  "trainingFocus": {
+    "finish": {"label": "シュート練習", "abilities": ["shoot", "physical"]},
+    "build": {"label": "パス練習", "abilities": ["pass", "dribble"]},
+    "carry": {"label": "ドリブル練習", "abilities": ["dribble", "speed"]},
+    "mark": {"label": "対人守備", "abilities": ["defense", "physical"]},
+    "mind": {"label": "判断力トレーニング", "abilities": ["concentration", "creativity", "aggression"]},
+    "counter": {"label": "速攻の組み立て", "abilities": ["speed", "pass", "aggression"]},
+    "press": {"label": "連動プレス", "abilities": ["defense", "aggression", "speed"]},
+    "firstTouch": {"label": "ワンタッチパス", "abilities": ["pass", "concentration"]},
+    "breakAndShoot": {"label": "突破からのシュート", "abilities": ["dribble", "shoot", "aggression"]},
+    "setPlay": {"label": "セットプレー", "abilities": ["shoot", "creativity", "concentration"]},
+    "aerial": {"label": "空中戦", "abilities": ["physical", "defense", "concentration"]},
+    "tightSpace": {"label": "狭い局面での崩し", "abilities": ["dribble", "pass", "creativity"]}
+  },
+  "riskTraining": {
+    "chance": 0.18,
+    "prizes": [
+      {"gain": -8, "weight": 35, "style": "loss"},
+      {"gain": 12, "weight": 40, "style": "normal"},
+      {"gain": 30, "weight": 25, "style": "rainbow"}
+    ]
+  },
+  "aging": {
+    "slowGrowthFrom": 25,
+    "yearlyGrowthLoss": 5,
+    "minimumGrowthPercent": 20,
+    "declineFrom": 30,
+    "trainingLossChance": 0.08,
+    "trainingLossChancePerYear": 0.03,
+    "maximumTrainingLossChance": 0.35,
+    "trainingLoss": {"gain": -6, "style": "loss", "weight": 1},
+    "offseasonPrizes": [
+      {"gain": 0, "weight": 35, "style": "normal"},
+      {"gain": -4, "weight": 40, "style": "loss"},
+      {"gain": -8, "weight": 20, "style": "loss"},
+      {"gain": -12, "weight": 5, "style": "loss"}
+    ]
+  },
+  "offseasonCamp": {
+    "rolls": 5,
+    "prizes": [
+      {"gain": -6, "weight": 25, "style": "loss"},
+      {"gain": 0, "weight": 15, "style": "normal"},
+      {"gain": 8, "weight": 35, "style": "normal"},
+      {"gain": 18, "weight": 20, "style": "gold"},
+      {"gain": 36, "weight": 5, "style": "rainbow"}
+    ]
+  },
+  "trainingEventChance": 0.14,
+  "targetOfferBonus": 0.25,
+  "lineup": {
+    "starterGap": -12,
+    "benchGap": -115,
+    "swing": 18,
+    "formWeight": 20,
+    "positionKeys": {
+      "CF": ["shoot", "physical"],
+      "LW": ["dribble", "speed"], "RW": ["dribble", "speed"],
+      "AM": ["pass", "dribble"], "CM": ["pass", "physical"], "DM": ["defense", "pass"],
+      "LB": ["defense", "speed"], "RB": ["defense", "speed"], "CB": ["defense", "physical"]
+    }
+  },
+  "injuryChance": {"min": 0.0004, "max": 0.015},
+  "injuryDays": {"min": 2, "max": 4},
+  "matchFatigue": 6,
+  "recoveryFatigue": -20,
+  "squadBases": {"港南FC": 450, "北浜ユナイテッド": 460, "東央アスレティック": 480, "南丘SC": 435,
+    "西都ローヴァーズ": 575, "青葉シティ": 425, "潮見FC": 510},
+  "debutOffers": {"count": 6, "domesticPriority": 4, "foreignChance": 0.4, "targetGap": -25, "fitScale": 20},
+  "japan": {
+    "country": "JP",
+    "name": "日本1部リーグ",
+    "startClub": "水戸ブルーリバー",
+    "divisionTwoName": "日本2部リーグ",
+    "divisionTwoStartClub": "秋田ブルーブレイブ",
+    "cupName": "ジャパンカップ",
+    "cupWeeks": [3, 9, 16, 25, 34],
+    "clubs": {
+      "鹿島ヴァンガード": {"base": 565, "color": "#a32b49"},
+      "水戸ブルーリバー": {"base": 438, "color": "#3474bc"},
+      "浦和レッドゲート": {"base": 545, "color": "#e0444c"},
+      "千葉ゴールデンベイ": {"base": 456, "color": "#e6c34d"},
+      "柏イエローウィング": {"base": 543, "color": "#eed64a"},
+      "東京ブルーフレイム": {"base": 535, "color": "#3f70cb"},
+      "東京グリーンアーチ": {"base": 478, "color": "#34a66d"},
+      "町田ブルーフォージ": {"base": 546, "color": "#4775bc"},
+      "川崎スカイリバー": {"base": 551, "color": "#55b8e7"},
+      "横浜ハーバーズ": {"base": 542, "color": "#3f69c9"},
+      "清水オレンジポート": {"base": 473, "color": "#eb8935"},
+      "名古屋レッドアロー": {"base": 500, "color": "#df4147"},
+      "京都パープルゲート": {"base": 522, "color": "#9062cc"},
+      "大阪ブルーヴォルト": {"base": 519, "color": "#3b67c9"},
+      "大阪ピンクブルーム": {"base": 501, "color": "#e868a7"},
+      "神戸クリムゾンポート": {"base": 569, "color": "#bd4b64"},
+      "岡山レッドクレスト": {"base": 458, "color": "#b8526b"},
+      "広島ヴァイオレット": {"base": 573, "color": "#895ad0"},
+      "福岡ベイガード": {"base": 478, "color": "#5278b0"},
+      "長崎ブルーコースト": {"base": 452, "color": "#3e83d2"}
+    },
+    "divisionTwo": {
+      "札幌ノースレッズ": {"base": 445, "color": "#c43b4b"},
+      "八戸グリーンポート": {"base": 376, "color": "#32985f"},
+      "仙台ゴールドスター": {"base": 448, "color": "#dfb230"},
+      "秋田ブルーブレイブ": {"base": 394, "color": "#246bb1"},
+      "山形ブルーピーク": {"base": 431, "color": "#2e64b8"},
+      "いわきレッドスチール": {"base": 426, "color": "#d83e50"},
+      "栃木シティゲート": {"base": 403, "color": "#283672"},
+      "大宮オレンジテイルズ": {"base": 463, "color": "#ef782e"},
+      "横浜シーガルズ": {"base": 454, "color": "#54b5df"},
+      "湘南グリーンウェーブ": {"base": 438, "color": "#87b747"},
+      "甲府ブルーワイン": {"base": 409, "color": "#364eaa"},
+      "新潟オレンジフロンティア": {"base": 457, "color": "#ed792f"},
+      "富山ブルーリッジ": {"base": 388, "color": "#3979c2"},
+      "磐田スカイブルーズ": {"base": 455, "color": "#62b2e1"},
+      "藤枝パープルフィールド": {"base": 398, "color": "#9562c6"},
+      "徳島インディゴウェーブ": {"base": 444, "color": "#286bb5"},
+      "今治ブルーハーバー": {"base": 420, "color": "#2874c2"},
+      "鳥栖スカイレール": {"base": 430, "color": "#50bce4"},
+      "大分ブルーホットスプリング": {"base": 401, "color": "#305db1"},
+      "宮崎サザンピンク": {"base": 383, "color": "#eb7eac"}
+    }
+  },
+  "internationalLeagues": {
+    "spain": {
+      "name": "スペイン1部リーグ", "country": "ES",
+      "playerNames": {"family":["Serrano","Morales","Romero","Navarro","Molina","Vidal","Soler","Ortega","Ramos","Herrera","Delgado","Fuentes","Iglesias","Cabrera","Santos","Lorenzo","Rivas","Calvo","Medina","Campos"],"given":["Diego","Mateo","Pablo","Hugo","Javier","Álvaro","Iker","Adrián","Mario","Iván","Lucas","Sergio","Bruno","Marcos","Daniel","Raúl","Álex","Rubén","Pau","Unai"]},
+      "clubs": {
+        "バルセロナ・ブラウウェーブ": {"base": 820, "color": "#a1315e"},
+        "マドリード・クラウンホワイト": {"base": 813, "color": "#e4eaf5"},
+        "マドリード・レッドストライド": {"base": 773, "color": "#d63f53"},
+        "ビジャレアル・イエローフリート": {"base": 734, "color": "#e7cf45"},
+        "セビリア・グリーンコルテス": {"base": 721, "color": "#36a671"},
+        "ビルバオ・バスクレッズ": {"base": 701, "color": "#d74250"},
+        "サンセバスティアン・ブルーコーブ": {"base": 697, "color": "#467bc6"},
+        "セビリア・ホワイトタワーズ": {"base": 690, "color": "#e2e6ec"},
+        "ビーゴ・スカイアンカー": {"base": 678, "color": "#6ab9dd"},
+        "バレンシア・ブラックウィング": {"base": 669, "color": "#eaa357"},
+        "バルセロナ・ブルーパラキーツ": {"base": 666, "color": "#4187cf"},
+        "バジェカス・レッドライト": {"base": 659, "color": "#d45b63"},
+        "ビトリア・ブルーストリート": {"base": 651, "color": "#427cc5"},
+        "ヘタフェ・ブルーフォート": {"base": 645, "color": "#3267b6"},
+        "パンプローナ・レッドシタデル": {"base": 639, "color": "#b83d59"},
+        "サンタンデール・グリーンカンタブリア": {"base": 636, "color": "#35936b"},
+        "ア・コルーニャ・ブルーランタン": {"base": 626, "color": "#508bd5"},
+        "バレンシア・マルーンリーフ": {"base": 618, "color": "#853e67"},
+        "エルチェ・グリーンパーム": {"base": 613, "color": "#559b66"},
+        "マラガ・ブルーベイ": {"base": 600, "color": "#68a7d9"}
+      }
+    },
+    "germany": {
+      "name": "ドイツ1部リーグ", "country": "DE",
+      "playerNames": {"family":["Schreiber","Vogel","Jäger","Klein","Wagner","Koch","Fischer","Lorenz","Bauer","Busch","Seidel","Krause","Frank","Hahn","Dietrich","Keller","Sommer","Berger","Brandt","Winter"],"given":["Felix","Lukas","Noah","Emil","Anton","Elias","Jakob","Paul","Theo","Moritz","Leon","Henry","Finn","Jannik","Nils","Lennart","Simon","Mika","Maximilian","Jonas"]},
+      "clubs": {
+        "ミュンヘン・バヴァリアレッズ": {"base": 815, "color": "#cb3c4d"},
+        "ドルトムント・ルールイエロー": {"base": 771, "color": "#eed24c"},
+        "ライプツィヒ・レッドチャージ": {"base": 741, "color": "#df5260"},
+        "レヴァークーゼン・ラインフレーム": {"base": 736, "color": "#ca4454"},
+        "シュトゥットガルト・ホワイトバンド": {"base": 716, "color": "#e1e4ed"},
+        "フライブルク・ブラックフォレスト": {"base": 700, "color": "#d7505a"},
+        "フランクフルト・マインイーグル": {"base": 686, "color": "#cf4c55"},
+        "ジンスハイム・クライヒガウブルー": {"base": 675, "color": "#4d89d1"},
+        "ブレーメン・ヴェーザーグリーン": {"base": 665, "color": "#319c70"},
+        "アウクスブルク・レッドパイン": {"base": 654, "color": "#cf4f51"},
+        "マインツ・カーニバルレッズ": {"base": 645, "color": "#d94752"},
+        "ケルン・ドームレッズ": {"base": 639, "color": "#ca4451"},
+        "ハンブルク・ハンザブルー": {"base": 633, "color": "#3f76c4"},
+        "ベルリン・ケーペニックレッズ": {"base": 622, "color": "#ca3f4d"},
+        "メンヒェングラートバッハ・フォールズ": {"base": 615, "color": "#5b9f79"},
+        "パーダーボルン・ブルースプリング": {"base": 608, "color": "#3c73bc"},
+        "ゲルゼンキルヒェン・ロイヤルマインズ": {"base": 603, "color": "#436fd0"},
+        "エルフェアスベルク・ザールモノクローム": {"base": 590, "color": "#c8d5df"}
+      }
+    },
+    "italy": {
+      "name": "イタリア1部リーグ", "country": "IT",
+      "playerNames": {"family":["Rossi","Bianchi","Conti","Rinaldi","Ferraro","Moretti","Ricci","Lombardi","Galli","Barbieri","Martini","Fabbri","Marini","Fontana","Sanna","Romano","Vitale","Serra","Guerra","Palumbo"],"given":["Lorenzo","Matteo","Andrea","Leonardo","Riccardo","Tommaso","Davide","Filippo","Marco","Gabriele","Federico","Luca","Samuele","Niccolò","Cristian","Edoardo","Alessio","Mattia","Pietro","Giacomo"]},
+      "clubs": {
+        "ミラノ・ブルーインターリンク": {"base": 788, "color": "#3c69ce"},
+        "ローマ・ルポロッソ": {"base": 754, "color": "#a93d4d"},
+        "ミラノ・レッドファーネス": {"base": 750, "color": "#cf414d"},
+        "ナポリ・ヴェスヴィオブルー": {"base": 740, "color": "#56afe4"},
+        "トリノ・ホワイトゼブラ": {"base": 736, "color": "#d6dce6"},
+        "ローマ・スカイアクイラ": {"base": 729, "color": "#70bcdf"},
+        "コモ・ラーゴブルー": {"base": 718, "color": "#4481cc"},
+        "ベルガモ・ブラックオロビア": {"base": 703, "color": "#396cba"},
+        "ボローニャ・レッドポルティコ": {"base": 685, "color": "#bb4657"},
+        "フィレンツェ・ヴィオラグリフォン": {"base": 646, "color": "#8a5bc2"},
+        "ウーディネ・フリウリストライプ": {"base": 640, "color": "#d1d6de"},
+        "フロジノーネ・ゴールドチョチャリア": {"base": 637, "color": "#e4bf43"},
+        "ジェノヴァ・ロッソポルト": {"base": 633, "color": "#b5495a"},
+        "トリノ・マルーンブル": {"base": 629, "color": "#974558"},
+        "カリアリ・サルデーニャレッズ": {"base": 617, "color": "#b94b59"},
+        "サッスオーロ・ヴェルデセラミカ": {"base": 611, "color": "#409976"},
+        "パルマ・ゴールドクロス": {"base": 604, "color": "#e7c54c"},
+        "モンツァ・レッドアウトドローモ": {"base": 596, "color": "#d04955"},
+        "レッチェ・サレントゴールド": {"base": 590, "color": "#e5b743"},
+        "ヴェネツィア・ラグーンヴェルデ": {"base": 582, "color": "#318c69"}
+      }
+    },
+    "france": {
+      "name": "フランス1部リーグ", "country": "FR",
+      "playerNames": {"family":["Benoît","Chevalier","Marchand","Perrin","Roussel","Leroux","Girard","Garnier","Mercier","Poirier","Bernard","Lefebvre","Delaunay","Gautier","Moreau","Caron","Legrand","Mallet","Picard","Gaudin"],"given":["Hugo","Mathis","Théo","Louis","Gabriel","Maxime","Raphaël","Jules","Enzo","Valentin","Romain","Clément","Antoine","Baptiste","Étienne","Quentin","Noé","Marceau","Gaspard","Rémi"]},
+      "clubs": {
+        "パリ・ノーブルブルー": {"base": 840, "color": "#345ea8"},
+        "マルセイユ・ブルーメディテラネ": {"base": 728, "color": "#52b3df"},
+        "ランス・ゴールドマイン": {"base": 718, "color": "#e1a846"},
+        "リヨン・ローヌライオンズ": {"base": 712, "color": "#d65c65"},
+        "リール・ノールレッズ": {"base": 705, "color": "#d54d62"},
+        "モナコ・リヴィエラレッド": {"base": 698, "color": "#d94356"},
+        "レンヌ・ブラックエルミン": {"base": 672, "color": "#c74958"},
+        "ストラスブール・アルザスブルー": {"base": 657, "color": "#4a85cb"},
+        "パリ・セーヌアズール": {"base": 653, "color": "#598ac5"},
+        "ニース・コートレッド": {"base": 645, "color": "#c44750"},
+        "ブレスト・アトランティックルージュ": {"base": 638, "color": "#d54e55"},
+        "トゥールーズ・ヴァイオレットガロンヌ": {"base": 631, "color": "#9a6ac3"},
+        "ロリアン・オレンジフィッシャーズ": {"base": 615, "color": "#e68441"},
+        "オセール・ヨンヌブルー": {"base": 599, "color": "#628dce"},
+        "ル・マン・サルトゴールド": {"base": 592, "color": "#e0bb49"},
+        "トロワ・シャンパーニュブルー": {"base": 583, "color": "#4883ce"},
+        "アンジェ・ロワールモノクローム": {"base": 577, "color": "#d0d6dd"},
+        "ル・アーヴル・エスチュアリーブルー": {"base": 570, "color": "#5287c1"}
+      }
+    },
+    "england": {
+      "name": "イングランド1部リーグ", "country": "GB-ENG",
+      "playerNames": {"family":["Bennett","Hughes","Turner","Clarke","Ward","Cooper","Walker","Parker","Fletcher","Ellis","Reed","Palmer","Foster","Brooks","Carter","Whittaker","Marshall","Shaw"],"given":["Elliot","Oliver","Callum","Jack","Harry","Theo","Lucas","George","Finley","Rhys","Jamie","Mason","Lewis","Arthur","Sam","Owen","Oscar","Daniel","Charlie","Ben"]},
+      "clubs": {
+        "ノースロンドン・キャノンズ": {"base": 815, "color": "#d53143"},
+        "マンチェスター・スカイブルー": {"base": 812, "color": "#6cb5e8"},
+        "リヴァプール・レッドドック": {"base": 800, "color": "#c33a4b"},
+        "ウェストロンドン・ブルークラウン": {"base": 765, "color": "#2950ad"},
+        "マンチェスター・レッドフォージ": {"base": 756, "color": "#d64245"},
+        "バーミンガム・クラレット": {"base": 750, "color": "#823450"},
+        "ニューカッスル・タインストライプ": {"base": 746, "color": "#bfc8d8"},
+        "トッテナム・ホワイトクレスト": {"base": 742, "color": "#e3eafa"},
+        "ブライトン・ブルータイド": {"base": 738, "color": "#3076ca"},
+        "ボーンマス・レッドコースト": {"base": 732, "color": "#cf3449"},
+        "ブレントフォード・レッドビー": {"base": 722, "color": "#d84c55"},
+        "エヴァートン・ブルーメルシー": {"base": 708, "color": "#386ccf"},
+        "リーズ・ホワイトローズ": {"base": 701, "color": "#e7d57d"},
+        "フラム・テムズホワイト": {"base": 692, "color": "#e9eef4"},
+        "ノッティンガム・レッドオーク": {"base": 687, "color": "#db4455"},
+        "サウスロンドン・イーグルパーク": {"base": 678, "color": "#435fc0"},
+        "サンダーランド・ウェアレッズ": {"base": 671, "color": "#db4e53"},
+        "ハル・アンバータイガーズ": {"base": 666, "color": "#e6a13d"},
+        "コヴェントリー・スカイゲート": {"base": 659, "color": "#66b5e6"},
+        "イプスウィッチ・ブルートラクターズ": {"base": 650, "color": "#3e72c7"}
+      }
+    },
+    "belgium": {
+      "name": "ベルギー1部リーグ", "country": "BE",
+      "playerNames": {"family":["De Smet","Vermeulen","Van den Berg","De Ridder","Lemaire","Dubois","Leclercq","Renard","Dumont","Willems","Maes","Claes","Peeters","Geerts","Vervoort","De Winter","Delaunay","Vandevelde"],"given":["Jasper","Bram","Lars","Wout","Mathis","Arnaud","Lucien","Loïc","Victor","Hugo","Thomas","Senne","Milan","Louis","Jules","Niels","Mathieu","Rémi","Florian","Maxime"]},
+      "clubs": {
+        "ブルージュ・ブルーベルフリー": {"base": 650, "color": "#3c6fbc"},
+        "サンジル・ゴールドアーチ": {"base": 644, "color": "#e4c550"},
+        "アンデルレヒト・ヴァイオレット": {"base": 620, "color": "#965fd8"},
+        "ゲンク・ブルーリムブルフ": {"base": 615, "color": "#3279c8"},
+        "ヘント・ブルーバナー": {"base": 614, "color": "#3275bb"},
+        "シントトロイデン・イエロースパーク": {"base": 595, "color": "#e3bf42"},
+        "アントワープ・レッドハーバー": {"base": 590, "color": "#ce4552"},
+        "シャルルロワ・ゼブラトラック": {"base": 586, "color": "#c9d3dd"},
+        "リエージュ・スカーレット": {"base": 580, "color": "#cd4252"},
+        "ウェステルロー・ゴールドカンピネ": {"base": 573, "color": "#deb83e"},
+        "メヘレン・アンバークロス": {"base": 566, "color": "#dc973b"},
+        "ルーヴェン・ホワイトスクエア": {"base": 562, "color": "#e0e6ed"},
+        "ブルージュ・グリーンリング": {"base": 554, "color": "#398b66"},
+        "ワレヘム・レッドフィールド": {"base": 548, "color": "#bf505d"},
+        "ロンメル・グリーンフォレスト": {"base": 544, "color": "#35845c"},
+        "ベフェレン・ゴールドリバー": {"base": 539, "color": "#d9b437"},
+        "ラ・ルヴィエール・グリーンウルブズ": {"base": 526, "color": "#428967"},
+        "コルトレイク・レッドリース": {"base": 520, "color": "#c44955"}
+      }
+    }
+  },
+  "playerNames": {
+    "family": ["黒田", "村瀬", "桐谷", "真鍋", "日高", "相原", "川瀬", "有馬", "片瀬", "水野", "望月", "榊原", "藤城", "三崎", "宮原", "星野", "野崎", "平山", "関口", "白井", "成田", "永井", "上原", "石原"],
+    "given": ["航", "拓海", "涼", "湊", "隼人", "蒼介", "悠斗", "凌平", "岳", "颯太", "陸", "晴也", "光希", "蓮斗", "直樹", "悠真", "智也", "陽介", "新", "圭太", "律", "大地", "誠", "健吾", "朝陽", "勇樹", "奏太", "亮平"]
+  },
+  "scenes": [
+    {
+      "title": "正面にシュートコース",
+      "description": "ペナルティエリア手前でボールを受けた。DFが下がり、ゴール右隅が見えている。",
+      "modifiers": {"shoot": 0.12, "pass": 0.0, "dribble": -0.04}
+    },
+    {
+      "title": "味方が裏へ抜ける",
+      "description": "DFを引きつけた瞬間、味方が中央へ走り込んだ。背後を取れるのは今だけだ。",
+      "modifiers": {"shoot": -0.06, "pass": 0.12, "dribble": 0.0}
+    },
+    {
+      "title": "サイドで一対一",
+      "description": "右サイドで前を向いた。向かってくるDFをかわし切れば、ゴール前まで運べる。",
+      "modifiers": {"shoot": -0.03, "pass": 0.0, "dribble": 0.13}
+    }
+  ]
+}
