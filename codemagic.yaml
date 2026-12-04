@@ -1,0 +1,46 @@
+workflows:
+  ios-testflight:
+    name: Pitch Career iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    integrations:
+      app_store_connect: pitch-career-apple
+    environment:
+      flutter: stable
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: jp.pitchcareer.app
+    scripts:
+      - name: Prepare the iOS project
+        script: |
+          set -eu
+          project_file=ios/Runner.xcodeproj/project.pbxproj
+          if [ ! -d ios ]; then
+            scaffold_dir=$(mktemp -d)
+            flutter create --platforms=ios --org jp.pitchcareer \
+              --project-name app --empty --no-pub "$scaffold_dir"
+            mv "$scaffold_dir/ios" ios
+          fi
+          if ! grep -Eq 'PRODUCT_BUNDLE_IDENTIFIER = "?jp\.pitchcareer\.app"?;' "$project_file"; then
+            echo 'The Xcode project must use the bundle ID jp.pitchcareer.app.' >&2
+            exit 1
+          fi
+          /usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName ピッチキャリア' ios/Runner/Info.plist
+      - name: Prepare Flutter packages and signing
+        script: |
+          set -eu
+          flutter pub get
+          xcode-project use-profiles
+      - name: Build the signed IPA
+        script: |
+          flutter build ipa --release \
+            --build-number="$PROJECT_BUILD_NUMBER" \
+            --export-options-plist="$HOME/export_options.plist"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
