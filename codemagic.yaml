@@ -53,7 +53,7 @@ workflows:
       app_store_connect: pitch-career-apple
     environment:
       flutter: stable
-      xcode: latest
+      xcode: '26.5'
       ios_signing:
         distribution_type: app_store
         bundle_identifier: jp.pitchcareer.app
