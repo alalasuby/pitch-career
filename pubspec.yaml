@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   shared_preferences: ^2.5.3
+  webview_flutter: 4.14.1
 
 dev_dependencies:
   flutter_test:
@@ -19,3 +20,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/game_balance.json
+    - assets/iphone-preview.html
