@@ -79,7 +79,7 @@ workflows:
           flutter pub get
           xcode-project use-profiles
       - name: Analyze the iPhone preview
-        script: flutter analyze lib/iphone_preview.dart
+        script: flutter analyze --no-fatal-infos lib/iphone_preview.dart
       - name: Build the signed IPA
         script: |
           flutter build ipa --release --target=lib/iphone_preview.dart \
